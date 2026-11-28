@@ -18,7 +18,7 @@ CSRF_TRUSTED_ORIGINS = [v.strip() for v in os.getenv("DJANGO_CSRF_TRUSTED_ORIGIN
 INSTALLED_APPS = [
     "django.contrib.auth", "django.contrib.contenttypes", "django.contrib.sessions",
     "django.contrib.messages", "django.contrib.staticfiles", "estimates",
-    "photos", "revisions", "work_templates",
+    "photos", "revisions", "work_templates", "sketcher",
 ]
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
@@ -79,3 +79,7 @@ if not DEBUG:
 # Defaults to a "private" folder beside the database file so it lands on the persistent disk in production.
 PRIVATE_FILES_ROOT = Path(os.getenv("PRIVATE_FILES_PATH") or (
     Path(os.environ["DATABASE_PATH"]).parent / "private" if os.getenv("DATABASE_PATH") else BASE_DIR / "private_files"))
+
+# Phase 3 (sketch): floor plan editor. "auto" uses the measurements API when that app is installed,
+# otherwise a development-only, session-backed mock (DEBUG only). See docs/PHASE3_SKETCH.md.
+SKETCHER_API_MODE = os.getenv("SKETCHER_API_MODE", "auto")
