@@ -62,6 +62,10 @@ Run pip install -r requirements.txt and python manage.py migrate after upgrading
 
 See PHASE2_TEMPLATES.md and docs/PHASE2_CLAUDE.md for module details.
 
-## Next phases
+## Phase 3 and 4 (integrated release candidate)
 
-Room geometry and interactive sketching, optional assistance with human review. Insurer interoperability and licensed regional prices require separate authorization and validation.
+- Measurements and persistent floor plan sketching: see docs/PHASE3_MEASUREMENTS.md and docs/PHASE3_SKETCH.md.
+- Professional PDF/CSV reports, company branding and price imports: see docs/PHASE4_REPORTS.md.
+- Production security and backups: see the deployment and release checklist above.
+- Floor plan uses the real measurements API; same-origin static assets are served by WhiteNoise in production. Collect static assets before serving production traffic.
+- Optional AI and irregular/3D geometry are deferred. Verify browser flows, calculations, provider configuration and backups before real data.

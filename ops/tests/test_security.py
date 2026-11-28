@@ -57,6 +57,8 @@ class AuthenticationSurfaceTests(TestCase):
                 checked += 1
                 if response.status_code == 405:
                     continue
+                if path.endswith("/measurements/api/") and response.status_code == 401:
+                    continue
                 self.assertEqual(response.status_code, 302, f"{method.upper()} {path} -> {response.status_code}")
                 self.assertTrue(response["Location"].startswith(reverse("login")), f"{path} redirected elsewhere")
         self.assertGreater(checked, 20)
@@ -200,7 +202,7 @@ class HeaderAndLimitTests(TestCase):
         self.assertNotIn("unsafe-eval", csp)
         self.assertEqual(response["X-Frame-Options"], "DENY")
         self.assertEqual(response["X-Content-Type-Options"], "nosniff")
-        self.assertEqual(response["Referrer-Policy"], "no-referrer")
+        self.assertEqual(response["Referrer-Policy"], "same-origin")
         self.assertEqual(response["Cross-Origin-Opener-Policy"], "same-origin")
         self.assertIn("camera=()", response["Permissions-Policy"])
         self.assertIn("no-store", response["Cache-Control"])

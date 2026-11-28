@@ -1,0 +1,60 @@
+{% extends "base.html" %}{% load static %}
+{% block title %}Floor plan · {{ project.title }}{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'sketcher/editor.css' %}">
+<div class="sk-app" id="sk-app" data-state="loading">
+  <div class="sk-head">
+    <div>
+      <a href="{% url 'project_detail' project.pk %}">← {{ project.title }}</a>
+      <h1>Floor plan</h1>
+    </div>
+    <div class="sk-save">
+      <span class="sk-status" id="sk-status" role="status" aria-live="polite">Loading plan…</span>
+      <button type="button" id="sk-save" disabled>Save</button>
+    </div>
+  </div>
+  {% if mode == "mock" %}<p class="sk-banner" id="sk-mock-banner">Development mock: the plan is kept in your sign-in session only and is cleared when you sign out. Quantities shown are illustrative until the measurements service is connected.</p>{% endif %}
+  <div class="sk-alert" id="sk-alert" role="alert" hidden></div>
+
+  <div class="sk-toolbar" role="toolbar" aria-label="Floor plan tools">
+    <div class="sk-group">
+      <button type="button" class="secondary" id="sk-add-room" title="Add room (R)">+ Room</button>
+      <button type="button" class="secondary" id="sk-delete" title="Delete selection (Delete)" disabled>Delete</button>
+    </div>
+    <div class="sk-group">
+      <button type="button" class="secondary sk-icon" id="sk-undo" title="Undo (Ctrl/⌘ Z)" aria-label="Undo" disabled>↶</button>
+      <button type="button" class="secondary sk-icon" id="sk-redo" title="Redo (Ctrl/⌘ Shift Z)" aria-label="Redo" disabled>↷</button>
+    </div>
+    <div class="sk-group">
+      <button type="button" class="secondary sk-icon" id="sk-zoom-out" title="Zoom out (−)" aria-label="Zoom out">−</button>
+      <output id="sk-zoom" aria-label="Zoom level">100%</output>
+      <button type="button" class="secondary sk-icon" id="sk-zoom-in" title="Zoom in (+)" aria-label="Zoom in">+</button>
+      <button type="button" class="secondary" id="sk-fit" title="Fit plan to view (0)">Fit</button>
+    </div>
+    <div class="sk-group">
+      <label class="sk-inline" for="sk-snap">Snap</label>
+      <select id="sk-snap">
+        <option value="0">Off</option><option value="1">1″</option><option value="3">3″</option>
+        <option value="6" selected>6″</option><option value="12">1′</option>
+      </select>
+      <label class="sk-check"><input type="checkbox" id="sk-grid" checked> Grid</label>
+    </div>
+    <div class="sk-group sk-push">
+      <button type="button" class="secondary" id="sk-svg">Download SVG</button>
+      <button type="button" class="secondary" id="sk-print-btn">Print plan</button>
+    </div>
+  </div>
+
+  <div class="sk-layout">
+    <div class="sk-stage" id="sk-stage">
+      <svg id="sk-canvas" role="application" aria-label="Floor plan canvas. Use the room list in the side panel to select rooms with the keyboard." tabindex="0"></svg>
+      <div class="sk-empty" id="sk-empty" hidden><p><strong>No rooms yet.</strong></p><p>Add a room, then drag it into place. Drag edges or corners to resize.</p><button type="button" id="sk-empty-add">+ Add first room</button></div>
+      <p class="sk-hint">Drag empty space to pan · scroll or pinch to zoom · arrow keys nudge · Delete removes</p>
+    </div>
+    <aside class="sk-panel" id="sk-panel" aria-label="Selection details"></aside>
+  </div>
+</div>
+<div class="sk-print" id="sk-print" aria-hidden="true"></div>
+{{ config|json_script:"sketcher-config" }}
+<script src="{% static 'sketcher/editor.js' %}" defer></script>
+{% endblock %}

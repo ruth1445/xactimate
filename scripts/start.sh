@@ -11,6 +11,7 @@ if [ -n "${DATABASE_PATH:-}" ] && [ -f "$DATABASE_PATH" ]; then
 fi
 
 python manage.py migrate --noinput
+python manage.py collectstatic --noinput
 
 case "${BACKUP_SCHEDULE_ENABLED:-0}" in
   1|true|yes|on)

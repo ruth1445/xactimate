@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block content %}
+<div class="top"><div><a href="{% url 'measurements:index' project.pk %}">Back to measurements</a><h1>{{ title }}</h1><p class="muted">All dimensions in inches. North and south walls are the room's width; east and west walls are its length. Opening offsets are measured from the west end (north/south walls) or north end (east/west walls).</p></div></div>
+<form method="post">{% csrf_token %}<section class="panel form-panel">{{ form.as_p }}</section>
+<section class="panel"><h2>Doors and windows</h2>{{ formset.management_form }}{{ formset.non_form_errors }}<div class="scroll"><table><thead><tr><th>Type</th><th>Wall</th><th>Offset (in)</th><th>Width (in)</th><th>Height (in)</th><th>Remove</th></tr></thead><tbody>
+{% for f in formset %}{% if f.non_field_errors %}<tr><td colspan="6">{{ f.non_field_errors }}</td></tr>{% endif %}<tr>{% for hidden in f.hidden_fields %}{{ hidden }}{% endfor %}<td>{{ f.kind.errors }}{{ f.kind }}</td><td>{{ f.wall.errors }}{{ f.wall }}</td><td>{{ f.offset.errors }}{{ f.offset }}</td><td>{{ f.width.errors }}{{ f.width }}</td><td>{{ f.height.errors }}{{ f.height }}</td><td>{% if f.instance.pk %}{{ f.DELETE }}{% endif %}</td></tr>{% endfor %}
+</tbody></table></div><p class="muted"><small>Leave a row blank to skip it. Save and edit again to add more rows. Changing a room never changes estimate lines until you confirm an update on the measured lines page.</small></p>
+<div class="actions"><button>Save room</button><a class="button secondary" href="{% url 'measurements:index' project.pk %}">Cancel</a></div></section></form>
+{% endblock %}
