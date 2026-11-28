@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block content %}
+<div class="top"><div><a href="{% url 'measurements:index' project.pk %}">Back to measurements</a><h1>Confirm new estimate line</h1></div></div>
+<section class="panel form-panel"><div class="summary" style="max-width:none">
+<div><span>Room</span><span>{{ data.room.name }}</span></div>
+<div><span>{{ label }}</span><span>{{ data.base_quantity }} {{ data.unit }}</span></div>
+<div><span>Waste</span><span>{{ data.waste_pct }}%</span></div>
+<div><span>Quantity</span><strong>{{ data.quantity }} {{ data.unit }}</strong></div>
+<div><span>Item</span><span>{{ data.item.description }}</span></div>
+<div><span>Unit cost (copied from library)</span><span>${{ data.item.unit_price|floatformat:2 }}</span></div>
+<div class="total"><span>Line amount</span><span>${{ amount|floatformat:2 }}</span></div></div>
+<p class="muted">Area label: {{ data.area }}. A new line is appended; existing lines are not changed.</p>
+<form method="post">{% csrf_token %}{% for field in form %}<input type="hidden" name="{{ field.html_name }}" value="{{ field.value|default_if_none:'' }}">{% endfor %}<input type="hidden" name="expected_quantity" value="{{ data.quantity }}">
+<div class="actions"><button name="confirm" value="yes">Confirm and add to estimate</button><button class="secondary" name="confirm" value="no">Back to form</button></div></form></section>
+{% endblock %}

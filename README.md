@@ -67,3 +67,12 @@ See PHASE2_TEMPLATES.md and docs/PHASE2_CLAUDE.md for module details.
 ## Next phases
 
 Room geometry and interactive sketching, optional assistance with human review. Insurer interoperability and licensed regional prices require separate authorization and validation.
+
+## Phase 3: measurements
+
+- Per-project rectangular rooms with ceiling heights, doors and windows, entered through a manual form or a JSON API for the sketch editor (`/projects/<id>/measurements/api/`)
+- Decimal floor, ceiling, gross and net wall areas, perimeter and net baseboard, in square and linear feet
+- Default material waste percentage per project, which can be overridden per line
+- Convert a measured quantity plus one of your price library items into an estimate line after a preview and explicit confirmation. Later measurement changes are flagged, and quantities update only after you confirm.
+
+See `docs/PHASE3_MEASUREMENTS.md` for the API contract and geometry conventions.
