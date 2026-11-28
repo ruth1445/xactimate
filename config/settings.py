@@ -18,6 +18,7 @@ CSRF_TRUSTED_ORIGINS = [v.strip() for v in os.getenv("DJANGO_CSRF_TRUSTED_ORIGIN
 INSTALLED_APPS = [
     "django.contrib.auth", "django.contrib.contenttypes", "django.contrib.sessions",
     "django.contrib.messages", "django.contrib.staticfiles", "estimates",
+    "photos", "revisions",  # Phase 2 (claude)
 ]
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
@@ -73,3 +74,8 @@ if not DEBUG:
     SECURE_HSTS_SECONDS = 3600
     if os.getenv("RENDER") == "true":
         SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+
+# Phase 2 (claude): private, non-public storage for uploaded photographs. Never under STATIC/MEDIA.
+# Defaults to a "private" folder beside the database file so it lands on the persistent disk in production.
+PRIVATE_FILES_ROOT = Path(os.getenv("PRIVATE_FILES_PATH") or (
+    Path(os.environ["DATABASE_PATH"]).parent / "private" if os.getenv("DATABASE_PATH") else BASE_DIR / "private_files"))

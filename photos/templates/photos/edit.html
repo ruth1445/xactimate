@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block content %}
+<div class="top"><div><a href="{% url 'photo_list' project.pk %}">Back to photos</a><h1>Edit photograph details</h1></div></div>
+<section class="panel form-panel"><img src="{% url 'photo_thumb' project.pk photo.pk %}" alt="" style="max-width:100%;border-radius:6px;margin-bottom:14px"><form method="post">{% csrf_token %}{{ form.as_p }}<div class="actions"><button>Save</button><a class="button secondary" href="{% url 'photo_list' project.pk %}">Cancel</a></div></form></section>
+{% endblock %}

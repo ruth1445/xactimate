@@ -5,7 +5,7 @@ from reportlab.lib.pagesizes import letter
 from reportlab.lib.styles import getSampleStyleSheet
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle
 
-def make_pdf(project):
+def make_pdf(project, extra_story=None, subtitle=None):
     out = BytesIO()
     doc = SimpleDocTemplate(out, pagesize=letter, leftMargin=42, rightMargin=42, topMargin=42, bottomMargin=42)
     styles = getSampleStyleSheet()
@@ -13,7 +13,7 @@ def make_pdf(project):
         return Paragraph(escape(str(value)).replace("\n", "<br/>"), styles[style])
     def usd(value):
         return f"${value:,.2f}"
-    story = [p("Estimate Desk", "Heading2"), p(project.title, "Title"), p(f"Estimate #{project.pk} | {project.get_status_display()}"),
+    story = [p("Estimate Desk", "Heading2"), p(project.title, "Title"), p(f"Estimate #{project.pk} | {project.get_status_display()}" + (f" | {subtitle}" if subtitle else "")),
              p(f"Customer: {project.customer or '-'}"), p(f"Property: {project.address or '-'}"),
              p(f"Claim: {project.claim_number or '-'}"), p(f"Damage: {project.damage_type or '-'}"), Spacer(1, 12)]
     rows = [[p(s) for s in ("Area / Activity", "Unit", "Qty", "Unit cost", "Amount")]]
@@ -32,6 +32,8 @@ def make_pdf(project):
     story.extend([Spacer(1, 8), p("Percentages are independently applied to direct costs. Verify local tax, scope and insurance requirements before use.")])
     if project.notes:
         story.extend([p("Notes", "Heading2"), p(project.notes)])
+    if extra_story:
+        story.extend(extra_story)
     def page(canvas, doc):
         canvas.setFont("Helvetica", 8)
         canvas.drawRightString(570, 24, f"Estimate #{project.pk}  |  Page {doc.page}")
