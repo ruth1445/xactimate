@@ -1,0 +1,26 @@
+{% extends "base.html" %}{% block title %}Import preview · Estimate Desk{% endblock %}{% block content %}
+<div class="top"><div><a href="{% url 'price_imports:upload' %}">All imports</a><h1>{{ imp.filename }}</h1><span class="tag">{{ imp.get_status_display }}</span> <small>{{ imp.row_count }} row{{ imp.row_count|pluralize }} · uploaded {{ imp.created_at|date:"M j, Y g:i a" }}</small></div></div>
+{% if imp.status == "pending" %}
+{% if imp.expired %}<div class="message" role="alert">This preview is more than 24 hours old. Upload the file again.</div>{% else %}
+<section class="panel"><div class="grid"><div><small>New prices</small><div class="metric">{{ new_count }}</div></div><div><small>Match existing prices</small><div class="metric">{{ duplicates|length }}</div></div></div>
+<form method="post" action="{% url 'price_imports:confirm' imp.pk %}">{% csrf_token %}{{ form.non_field_errors }}
+{% if duplicates %}<fieldset style="border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin-bottom:14px"><legend><strong>{{ form.duplicate_mode.label }}</strong></legend>{{ form.duplicate_mode.errors }}
+{% for radio in form.duplicate_mode %}<label style="font-weight:normal">{{ radio.tag }} {{ radio.choice_label }}</label>{% endfor %}
+<small class="muted">Updating changes only the price library. Estimate lines and saved revisions keep the prices they copied. Each update records the previous values.</small>
+{% if ambiguous %}<p class="errorlist">{{ ambiguous|length }} row{{ ambiguous|pluralize }} match{{ ambiguous|pluralize:"es," }} more than one existing price; “Update” is unavailable for this file.</p>{% endif %}</fieldset>
+<style>fieldset input[type=radio]{width:auto;margin-right:6px}</style>{% endif %}
+<div class="actions"><button>Confirm import</button><button class="secondary" form="cancel-import">Cancel import</button></div></form>
+<form id="cancel-import" method="post" action="{% url 'price_imports:cancel' imp.pk %}">{% csrf_token %}</form>
+<p class="muted"><small>The import is applied in a single transaction: if any row fails, nothing is saved.</small></p></section>
+<section class="panel"><h2>Preview</h2><div class="scroll"><table><thead><tr><th>Row</th><th>Activity</th><th>Unit</th><th class="number">Material</th><th class="number">Labor</th><th class="number">Equipment</th><th class="number">Unit cost</th><th>Source / Region</th><th>Existing match</th></tr></thead><tbody>
+{% for p in plans %}<tr><td>{{ p.row.row }}</td><td><small>{{ p.row.category }}</small><br>{{ p.row.description }}</td><td>{{ p.row.unit }}</td><td class="number">${{ p.row.material }}</td><td class="number">${{ p.row.labor }}</td><td class="number">${{ p.row.equipment }}</td><td class="number"><strong>${{ p.unit_price|floatformat:2 }}</strong></td><td>{{ p.row.source }}<br><small>{{ p.row.region|default:"No region" }}</small></td>
+<td>{% if p.matches %}{% for m in p.matches %}<small>#{{ m.pk }}: ${{ m.unit_price|floatformat:2 }} · {{ m.source }}</small><br>{% endfor %}{% else %}<small class="muted">New</small>{% endif %}</td></tr>{% endfor %}
+</tbody></table></div>{% if more %}<p class="muted">…and {{ more }} more row{{ more|pluralize }}.</p>{% endif %}</section>
+{% endif %}
+{% else %}
+<section class="panel">{% if imp.status == "completed" %}<p>Imported {{ imp.completed_at|date:"M j, Y g:i a" }}: {{ imp.created_count }} added, {{ imp.updated_count }} updated, {{ imp.skipped_count }} skipped{% if imp.duplicate_mode %} ({{ imp.get_duplicate_mode_display }}){% endif %}.</p>
+<p><a class="button secondary" href="{% url 'price_imports:search' %}?batch={{ imp.pk }}">View imported prices</a></p>
+{% if records %}<div class="scroll"><table><thead><tr><th>Row</th><th>Action</th><th>Price</th><th>Previous values</th></tr></thead><tbody>{% for r in records %}<tr><td>{{ r.row_number }}</td><td>{{ r.get_action_display }}</td><td>{% if r.price_item %}<a href="{% url 'price_edit' r.price_item.pk %}">{{ r.price_item.description }}</a>{% else %}<small class="muted">Deleted</small>{% endif %}</td><td>{% if r.previous %}<small>material ${{ r.previous.material }} · labor ${{ r.previous.labor }} · equipment ${{ r.previous.equipment }} · {{ r.previous.source }}</small>{% endif %}</td></tr>{% endfor %}</tbody></table></div>{% endif %}
+{% else %}<p>This import was cancelled. No prices were changed.</p>{% endif %}</section>
+{% endif %}
+{% endblock %}

@@ -64,6 +64,14 @@ Run pip install -r requirements.txt and python manage.py migrate after upgrading
 
 See PHASE2_TEMPLATES.md and docs/PHASE2_CLAUDE.md for module details.
 
+## Phase 4: reports and price imports
+
+- Company profile with optional private logo, used on a professional estimate PDF: cover page, summary, costs grouped by room and repair category, page numbers and an optional photo appendix. Works for the current estimate or any saved revision (using its stored prices).
+- Spreadsheet-safe CSV export of line items and totals.
+- CSV price catalogue import with a sample file, strict validation, preview, explicit duplicate handling and all-or-nothing transactions; search and filter prices by category, region and import.
+
+Run python manage.py migrate after upgrading. The standard and revision PDFs are unchanged. See docs/PHASE4_REPORTS.md for details and integration hooks.
+
 ## Next phases
 
 Room geometry and interactive sketching, optional assistance with human review. Insurer interoperability and licensed regional prices require separate authorization and validation.
