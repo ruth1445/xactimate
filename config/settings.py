@@ -19,6 +19,7 @@ INSTALLED_APPS = [
     "django.contrib.auth", "django.contrib.contenttypes", "django.contrib.sessions",
     "django.contrib.messages", "django.contrib.staticfiles", "estimates",
     "photos", "revisions", "work_templates",
+    "reporting", "price_imports",  # Phase 4
 ]
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",

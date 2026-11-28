@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}Report · {{ project.title }}{% endblock %}{% block content %}
+<div class="top"><div><a href="{% url 'project_detail' project.pk %}">Back to {{ project.title }}</a><h1>Professional report &amp; export</h1><p class="muted">A branded PDF with cover page, summary and itemized costs, or a spreadsheet-safe CSV of the same figures.</p></div></div>
+{% if not profile %}<div class="message" role="status">No company profile yet — the report will omit branding. <a href="{% url 'reporting:branding' %}">Add company details</a>.</div>{% endif %}
+<style>input[type=checkbox]{width:auto}</style><section class="panel form-panel"><form method="get" action="{% url 'reporting:pdf' project.pk %}">
+{% if form.non_field_errors %}{{ form.non_field_errors }}{% endif %}
+{% for field in form %}<p>{% if field.field.widget.input_type == "checkbox" %}<label>{{ field }} {{ field.label }}</label>{% else %}{{ field.label_tag }}{{ field }}{% endif %}{{ field.errors }}</p>{% endfor %}
+<p class="muted"><small>{{ photo_count }} photograph{{ photo_count|pluralize }} marked “Include in PDF report” (up to 24 are added). Repair categories come from exact matches in your price library; unmatched items appear under “Other / custom items”. Revision reports use the prices and totals stored in that revision.</small></p>
+<div class="actions"><button>Download PDF</button><button class="secondary" formaction="{% url 'reporting:csv' project.pk %}">Download CSV</button><a class="button secondary" href="{% url 'reporting:branding' %}">Company profile</a></div>
+</form></section>
+{% endblock %}

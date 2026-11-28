@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}Company profile · Estimate Desk{% endblock %}{% block content %}
+<div class="top"><div><a href="{% url 'dashboard' %}">All projects</a><h1>Company profile</h1><p class="muted">Branding and contact details printed on professional estimate reports. Standard and revision PDFs are unchanged.</p></div></div>
+<style>input[type=checkbox]{width:auto}</style><section class="panel form-panel">
+{% if profile.logo %}<div style="margin-bottom:16px"><small>Current logo</small><br><img src="{% url 'reporting:logo' %}?v={{ profile.updated_at|date:'U' }}" alt="Current company logo" style="max-width:220px;max-height:90px;border:1px solid var(--line);border-radius:6px;padding:6px;background:white"></div>{% endif %}
+<form method="post" enctype="multipart/form-data">{% csrf_token %}{{ form.as_p }}
+<p class="muted"><small>Logos are checked by content, re-encoded to remove embedded metadata and stored in private storage — they never get a public URL.</small></p>
+<div class="actions"><button>Save profile</button><a class="button secondary" href="{% url 'dashboard' %}">Cancel</a></div></form></section>
+{% endblock %}

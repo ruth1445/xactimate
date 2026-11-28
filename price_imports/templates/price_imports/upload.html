@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block title %}Import prices · Estimate Desk{% endblock %}{% block content %}
+<div class="top"><div><a href="{% url 'prices' %}">Price library</a><h1>Import prices from CSV</h1><p class="muted">Upload your own price list. You will see a preview and choose how duplicates are handled before anything is saved.</p></div><div class="actions"><a class="button secondary" href="{% url 'price_imports:sample' %}">Download sample CSV</a><a class="button secondary" href="{% url 'price_imports:search' %}">Search &amp; filter prices</a></div></div>
+<style>input[type=checkbox]{width:auto}</style>
+<section class="panel form-panel"><form method="post" enctype="multipart/form-data">{% csrf_token %}
+{{ form.non_field_errors }}<p>{{ form.file.label_tag }}{{ form.file }}{{ form.file.errors }}</p>
+<p><label>{{ form.acknowledge }} {{ form.acknowledge.label }}</label>{{ form.acknowledge.errors }}</p>
+<button>Upload and preview</button></form>
+<hr><p class="muted"><small>Columns: <strong>category, description, unit, source</strong> (required) and <strong>material, labor, equipment, region</strong> (optional; at least one cost column). Units: sq ft, lin ft, cu ft, each, hour, day, job. Amounts are plain numbers such as 12.50. A row is a duplicate when category, description, unit and region match an existing price (ignoring case). Estimates and saved revisions keep the prices they already copied.</small></p></section>
+{% if errors %}<section class="panel" role="alert"><h2>The file was not imported</h2><p>{{ total_errors }} problem{{ total_errors|pluralize }} found. Fix {{ total_errors|pluralize:"it,them" }} and upload again — no prices were saved.</p>
+<div class="scroll"><table><thead><tr><th>Row</th><th>Problem</th></tr></thead><tbody>{% for row, msg in errors %}<tr><td>{{ row }}</td><td>{{ msg }}</td></tr>{% endfor %}</tbody></table></div>
+{% if total_errors > errors|length %}<p class="muted">Showing the first {{ errors|length }}.</p>{% endif %}</section>{% endif %}
+<section class="panel"><h2>Recent imports</h2>{% if imports %}<div class="scroll"><table><thead><tr><th>File</th><th>Uploaded</th><th>Status</th><th class="number">Rows</th><th class="number">Added</th><th class="number">Updated</th><th class="number">Skipped</th></tr></thead><tbody>
+{% for i in imports %}<tr><td><a href="{% url 'price_imports:preview' i.pk %}">{{ i.filename }}</a></td><td>{{ i.created_at|date:"M j, Y g:i a" }}</td><td>{{ i.get_status_display }}</td><td class="number">{{ i.row_count }}</td><td class="number">{{ i.created_count }}</td><td class="number">{{ i.updated_count }}</td><td class="number">{{ i.skipped_count }}</td></tr>{% endfor %}</tbody></table></div>{% else %}<p class="empty">No imports yet.</p>{% endif %}</section>
+{% endblock %}
