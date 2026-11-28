@@ -2,14 +2,37 @@ name: Django checks
 on:
   pull_request:
   push:
-    branches: [main, phase-1-estimating, "phase-2-**"]
+    branches: ["**"]   # every development branch
+  workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   test:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.12", "3.13"]
     env:
       DJANGO_DEBUG: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python manage.py check
+      - run: python manage.py makemigrations --check --dry-run
+      - run: python manage.py test --verbosity 2
+
+  production-config:
+    # Boots settings exactly as production would (DEBUG off) with throwaway values and runs
+    # Django's deployment checks plus the security regression suite.
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -17,6 +40,41 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
-      - run: python manage.py check
-      - run: python manage.py makemigrations --check --dry-run
-      - run: python manage.py test
+      - name: Deployment checks with production settings
+        run: |
+          export DJANGO_SECRET_KEY="$(python -c 'import secrets; print(secrets.token_urlsafe(64))')"
+          export DJANGO_ALLOWED_HOSTS=estimates.example.com
+          export DJANGO_CSRF_TRUSTED_ORIGINS=https://estimates.example.com
+          export DATABASE_PATH="$RUNNER_TEMP/db.sqlite3"
+          python manage.py check --deploy --fail-level WARNING
+          python manage.py migrate --noinput
+          python manage.py backup_data --dest "$RUNNER_TEMP/backups"
+          python manage.py verify_backup "$(ls -d "$RUNNER_TEMP"/backups/estimate-desk-* | head -1)"
+      - name: Unsafe production configuration must refuse to start
+        run: |
+          if DJANGO_ALLOWED_HOSTS='*' DJANGO_SECRET_KEY=short python manage.py check 2>/dev/null; then
+            echo "Settings accepted an unsafe configuration"; exit 1
+          fi
+      - name: Security regression tests
+        env:
+          DJANGO_DEBUG: "1"
+        run: python manage.py test ops --verbosity 2
+
+  dependency-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pip-audit
+      - run: pip-audit -r requirements.txt --strict
+
+  secrets-and-data-hygiene:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: No databases, backups, private files or env files committed
+        run: |
+          bad=$(git ls-files | grep -E '\.(sqlite3|db|pem|key|tar\.gz)$|(^|/)\.env$|(^|/)(backups|private|private_files)/' || true)
+          if [ -n "$bad" ]; then echo "Refusing committed data/secret files:"; echo "$bad"; exit 1; fi
