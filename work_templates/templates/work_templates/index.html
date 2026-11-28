@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block content %}
+<div class="top"><div><h1>Work templates</h1><p class="muted">Reusable scopes of work with independently sourced prices.</p></div><div class="actions"><a class="button secondary" href="{% url 'work_templates:from_project' %}">Save from project</a><a class="button" href="{% url 'work_templates:new' %}">+ New template</a></div></div>
+<section class="panel"><form class="search" method="get"><input name="q" value="{{ q }}" placeholder="Search templates" aria-label="Search templates"><button class="secondary">Search</button></form>
+<div class="scroll"><table><thead><tr><th>Template</th><th>Work items</th><th>Updated</th></tr></thead><tbody>{% for item in items %}<tr><td><a href="{% url 'work_templates:detail' item.pk %}">{{ item.name }}</a><br><small>{{ item.description }}</small></td><td>{{ item.line_count }}</td><td>{{ item.updated_at|date:"M j, Y" }}</td></tr>{% empty %}<tr><td colspan="3" class="empty">No templates yet. Create one or reuse the work items from an existing project.</td></tr>{% endfor %}</tbody></table></div></section>
+{% endblock %}

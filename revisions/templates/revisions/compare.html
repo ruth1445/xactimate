@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block title %}Compare · {{ project.title }}{% endblock %}{% block content %}
+<style>.diff-added td{background:#e7f3ea}.diff-removed td{background:#f8e6e6}.diff-changed td{background:#fbf3de}</style>
+<div class="top"><div><a href="{% url 'revision_list' project.pk %}">All revisions</a><h1>Compare</h1><p class="muted">{{ a_label }} → {{ b_label }}. Nothing is modified by comparing.</p></div></div>
+{% if not diff.any_change %}<div class="message" role="status">No differences.</div>{% endif %}
+<section class="panel"><h2>Details and rates</h2><div class="scroll"><table><thead><tr><th>Field</th><th>{{ a_label }}</th><th>{{ b_label }}</th></tr></thead><tbody>
+{% for r in diff.header %}{% if r.changed %}<tr><td>{{ r.field }}</td><td>{{ r.a|default:"—" }}</td><td>{{ r.b|default:"—" }}</td></tr>{% endif %}{% endfor %}
+{% for r in diff.rates %}{% if r.changed %}<tr><td>{{ r.field }}</td><td>{{ r.a }}%</td><td>{{ r.b }}%</td></tr>{% endif %}{% endfor %}
+</tbody></table></div></section>
+<section class="panel"><h2>Line items</h2><div class="scroll"><table><thead><tr><th>Item</th><th>Change</th><th class="number">Qty</th><th class="number">Unit cost</th><th class="number">Amount</th></tr></thead><tbody>
+{% for r in diff.lines %}{% with l=r.b|default:r.a %}<tr class="diff-{{ r.status }}"><td>{% if l.area %}<small>{{ l.area }}</small><br>{% endif %}{{ l.description }}</td><td>{{ r.status|capfirst }}</td>
+<td class="number">{% if r.a %}{{ r.a.quantity }}{% endif %}{% if r.a and r.b and r.a.quantity != r.b.quantity %} → {% endif %}{% if r.b and not r.a or r.a and r.b and r.a.quantity != r.b.quantity %}{{ r.b.quantity }}{% endif %}</td>
+<td class="number">{% if r.a %}${{ r.a.unit_price|floatformat:2 }}{% endif %}{% if r.a and r.b and r.a.unit_price != r.b.unit_price %} → {% endif %}{% if r.b and not r.a or r.a and r.b and r.a.unit_price != r.b.unit_price %}${{ r.b.unit_price|floatformat:2 }}{% endif %}</td>
+<td class="number">{% if r.a %}${{ r.a.amount|floatformat:2 }}{% endif %}{% if r.a and r.b and r.a.amount != r.b.amount %} → {% endif %}{% if r.b and not r.a or r.a and r.b and r.a.amount != r.b.amount %}${{ r.b.amount|floatformat:2 }}{% endif %}</td></tr>{% endwith %}
+{% empty %}<tr><td class="empty" colspan="5">No line items in either version.</td></tr>{% endfor %}</tbody></table></div></section>
+<section class="panel"><h2>Totals</h2><div class="scroll"><table><thead><tr><th></th><th class="number">{{ a_label }}</th><th class="number">{{ b_label }}</th></tr></thead><tbody>
+{% for r in diff.totals %}<tr><td>{{ r.field|capfirst }}</td><td class="number">${{ r.a|floatformat:2 }}</td><td class="number">${{ r.b|floatformat:2 }}{% if r.changed %} *{% endif %}</td></tr>{% endfor %}</tbody></table></div><small>* changed</small></section>
+{% endblock %}

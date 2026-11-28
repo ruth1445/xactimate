@@ -2,7 +2,7 @@ name: Django checks
 on:
   pull_request:
   push:
-    branches: [main, phase-1-estimating]
+    branches: [main, phase-1-estimating, "phase-2-**"]
 permissions:
   contents: read
 jobs:
