@@ -18,7 +18,7 @@ CSRF_TRUSTED_ORIGINS = [v.strip() for v in os.getenv("DJANGO_CSRF_TRUSTED_ORIGIN
 INSTALLED_APPS = [
     "django.contrib.auth", "django.contrib.contenttypes", "django.contrib.sessions",
     "django.contrib.messages", "django.contrib.staticfiles", "estimates",
-    "photos", "revisions", "work_templates",
+    "photos", "revisions", "work_templates", "measurements",
 ]
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",

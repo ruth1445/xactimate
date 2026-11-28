@@ -8,4 +8,5 @@ urlpatterns = [
     path("", include("estimates.urls")),
     path("", include("photos.urls")),  # Phase 2 (claude)
     path("", include("revisions.urls")),  # Phase 2 (claude)
+    path("", include("measurements.urls")),  # Phase 3 (geometry)
 ]
