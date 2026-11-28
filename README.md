@@ -54,6 +54,16 @@ Before any real customer data is entered:
 
 For production use, review dependencies and security configuration. The blueprint is a starting point, not a deployed or security-audited application. No paid resources have been created by adding this file.
 
+## Phase 2
+
+- Reusable scopes from custom work items, independently sourced catalogue prices or existing projects. Apply to a non-completed project, then review quantities, prices and duplicates.
+- Private JPEG/PNG photo uploads, sanitized copies and thumbnails, room and inspection notes, authenticated downloads and optional photo PDF reports (24 selected photos maximum).
+- Saved numbered estimate revisions, revision comparisons and snapshot PDFs. Revisions are not a database-level immutable audit trail and do not include photos.
+
+Run pip install -r requirements.txt and python manage.py migrate after upgrading. Back up both the SQLite database and PRIVATE_FILES_ROOT; on Render they default to locations on the persistent disk. Use only fictional data until security, backup restoration and business validation are complete.
+
+See PHASE2_TEMPLATES.md and docs/PHASE2_CLAUDE.md for module details.
+
 ## Next phases
 
-Photos and attachments, estimate revision history, reusable work templates, room geometry and interactive sketching, optional assistance with human review. Insurer interoperability and licensed regional prices require separate authorization and validation.
+Room geometry and interactive sketching, optional assistance with human review. Insurer interoperability and licensed regional prices require separate authorization and validation.

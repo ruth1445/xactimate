@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}Revisions · {{ project.title }}{% endblock %}{% block content %}
+<div class="top"><div><a href="{% url 'project_detail' project.pk %}">Back to {{ project.title }}</a><h1>Revision history</h1><p class="muted">Saved snapshots never change, even when prices or the estimate are edited later.</p></div></div>
+<section class="panel form-panel"><h2>Save current estimate as a revision</h2><form method="post" action="{% url 'revision_create' project.pk %}">{% csrf_token %}{{ form.as_p }}<button>Save revision</button></form></section>
+<section class="panel"><h2>Saved revisions</h2>
+{% if revisions %}<div class="scroll"><table><thead><tr><th>Rev</th><th>Saved</th><th>Notes</th><th class="number">Total</th><th>Actions</th></tr></thead><tbody>
+{% for rev in revisions %}<tr><td><a href="{% url 'revision_detail' project.pk rev.number %}">#{{ rev.number }}</a></td><td>{{ rev.created_at|date:"M j, Y g:i a" }}</td><td>{{ rev.notes|default:"—" }}</td><td class="number">${{ rev.total|floatformat:2 }}</td>
+<td><a href="{% url 'revision_detail' project.pk rev.number %}">View</a> · <a href="{% url 'revision_pdf' project.pk rev.number %}">PDF</a> · <a href="{% url 'revision_compare' project.pk %}?a={{ rev.number }}&amp;b=current">Compare to current</a></td></tr>{% endfor %}</tbody></table></div>
+{% if revisions.count > 1 %}<hr><form method="get" action="{% url 'revision_compare' project.pk %}" class="actions"><label for="a">Compare</label><select id="a" name="a" style="width:auto">{% for rev in revisions %}<option value="{{ rev.number }}"{% if forloop.last %} selected{% endif %}>Revision {{ rev.number }}</option>{% endfor %}</select><label for="b">with</label><select id="b" name="b" style="width:auto"><option value="current">Current estimate</option>{% for rev in revisions %}<option value="{{ rev.number }}"{% if forloop.first %} selected{% endif %}>Revision {{ rev.number }}</option>{% endfor %}</select><button>Compare</button></form>{% endif %}
+{% else %}<p class="empty">No revisions saved yet.</p>{% endif %}</section>
+{% endblock %}

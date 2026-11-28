@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block title %}Photos · {{ project.title }}{% endblock %}{% block content %}
+<style>.photo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}.photo-card{border:1px solid var(--line);border-radius:10px;padding:10px;background:#fff}.photo-card img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:6px;background:var(--paper);display:block;margin-bottom:8px}</style>
+<div class="top"><div><a href="{% url 'project_detail' project.pk %}">Back to {{ project.title }}</a><h1>Photos</h1><small>{{ count }} of {{ limit }} photographs</small></div>
+<div class="actions"><a class="button" href="{% url 'project_pdf_photos' project.pk %}">PDF with photos</a></div></div>
+<section class="panel"><h2>Add a photograph</h2><form method="post" enctype="multipart/form-data">{% csrf_token %}{{ form.as_p }}<button>Upload</button></form></section>
+<section class="panel"><h2>Photographs</h2>
+{% if photos %}<div class="photo-grid">{% for photo in photos %}<div class="photo-card"><a href="{% url 'photo_image' project.pk photo.pk %}"><img src="{% url 'photo_thumb' project.pk photo.pk %}" alt="{{ photo.caption|default:photo.room|default:'Project photograph' }}" loading="lazy"></a>
+{% if photo.room %}<small>{{ photo.room }}</small><br>{% endif %}<strong>{{ photo.caption|default:"No caption" }}</strong>{% if photo.notes %}<p class="notes"><small>{{ photo.notes }}</small></p>{% endif %}
+<p><small>{{ photo.uploaded_at|date:"M j, Y" }}{% if not photo.include_in_report %} · excluded from PDF{% endif %}</small></p>
+<div class="actions"><a href="{% url 'photo_edit' project.pk photo.pk %}">Edit</a><a href="{% url 'photo_download' project.pk photo.pk %}">Download</a>
+<form class="inline" method="post" action="{% url 'photo_delete' project.pk photo.pk %}" onsubmit="return confirm('Permanently delete this photograph?')">{% csrf_token %}<button class="danger">Delete</button></form></div></div>{% endfor %}</div>
+{% else %}<p class="empty">No photographs yet.</p>{% endif %}</section>
+{% endblock %}

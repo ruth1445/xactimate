@@ -6,4 +6,6 @@ urlpatterns = [
     path("logout/", auth_views.LogoutView.as_view(), name="logout"),
     path("work-templates/", include("work_templates.urls")),
     path("", include("estimates.urls")),
+    path("", include("photos.urls")),  # Phase 2 (claude)
+    path("", include("revisions.urls")),  # Phase 2 (claude)
 ]
