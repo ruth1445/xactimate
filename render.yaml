@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: estimate-desk
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: python manage.py migrate --noinput && gunicorn config.wsgi:application --workers 1 --bind 0.0.0.0:$PORT
+    disk:
+      name: estimate-data
+      mountPath: /var/data
+      sizeGB: 10
+    envVars:
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DATABASE_PATH
+        value: /var/data/db.sqlite3
+      - key: DJANGO_ALLOWED_HOSTS
+        sync: false
+      - key: DJANGO_CSRF_TRUSTED_ORIGINS
+        sync: false

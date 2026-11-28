@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block content %}
+<div class="top"><div><a href="{{ cancel }}">Back</a><h1>{{ title }}</h1></div></div>
+<section class="panel form-panel"><form method="post">{% csrf_token %}{{ form.as_p }}<div class="actions"><button>Save</button><a class="button secondary" href="{{ cancel }}">Cancel</a></div></form></section>
+{% endblock %}

@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}Sign in | Estimate Desk{% endblock %}{% block content %}
+<section class="panel login"><h1>Welcome back.</h1><p class="muted">Sign in to your private estimating workspace.</p>
+<form method="post">{% csrf_token %}{{ form.as_p }}<input type="hidden" name="next" value="{{ next }}"><button>Sign in</button></form>
+</section>{% endblock %}

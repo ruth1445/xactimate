@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block content %}
+<div class="top"><div><h1>Projects</h1><p class="muted">Manage your property repair estimates.</p></div><a class="button" href="{% url 'project_new' %}">+ New project</a></div>
+<div class="grid"><div class="panel"><small>All projects</small><div class="metric">{{ count }}</div></div><div class="panel"><small>Drafts</small><div class="metric">{{ draft_count }}</div></div><div class="panel"><small>Completed</small><div class="metric">{{ complete_count }}</div></div></div>
+<section class="panel"><h2>Project register</h2><form class="search" method="get"><input name="q" value="{{ q }}" placeholder="Search title, customer, claim or address" aria-label="Search projects"><button class="secondary">Search</button></form>
+<div class="scroll"><table><thead><tr><th>Project</th><th>Customer</th><th>Claim</th><th>Status</th><th>Updated</th></tr></thead><tbody>
+{% for project in projects %}<tr><td><a href="{% url 'project_detail' project.pk %}">{{ project.title }}</a><br><small>{{ project.damage_type }}</small></td><td>{{ project.customer|default:"—" }}</td><td>{{ project.claim_number|default:"—" }}</td><td><span class="tag">{{ project.get_status_display }}</span></td><td>{{ project.updated_at|date:"M j, Y" }}</td></tr>
+{% empty %}<tr><td colspan="5" class="empty">No matching projects. Create a project to start estimating.</td></tr>{% endfor %}</tbody></table></div></section>
+{% endblock %}
