@@ -17,7 +17,7 @@ if os.getenv("RENDER_EXTERNAL_HOSTNAME"):
 CSRF_TRUSTED_ORIGINS = [v.strip() for v in os.getenv("DJANGO_CSRF_TRUSTED_ORIGINS", "").split(",") if v.strip()]
 INSTALLED_APPS = [
     "django.contrib.auth", "django.contrib.contenttypes", "django.contrib.sessions",
-    "django.contrib.messages", "django.contrib.staticfiles", "estimates",
+    "django.contrib.messages", "django.contrib.staticfiles", "estimates", "work_templates",
 ]
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
