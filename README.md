@@ -64,6 +64,10 @@ Run pip install -r requirements.txt and python manage.py migrate after upgrading
 
 See PHASE2_TEMPLATES.md and docs/PHASE2_CLAUDE.md for module details.
 
+## Phase 3: floor plan sketcher
+
+Open a project and choose **Floor plan** to draw rectangular rooms, doors and windows, with snapping, zoom, undo/redo, quantities, and a printable plan or SVG export. Rooms are saved through the `measurements` API (`/projects/<id>/measurements/api/`). Until that app is installed, local DEBUG runs use a session-only mock. See docs/PHASE3_SKETCH.md.
+
 ## Next phases
 
 Room geometry and interactive sketching, optional assistance with human review. Insurer interoperability and licensed regional prices require separate authorization and validation.
