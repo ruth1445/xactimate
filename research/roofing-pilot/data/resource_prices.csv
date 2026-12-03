@@ -1,0 +1,9 @@
+observation_id,resource,specification,provider_id,county,zip_code,date,purchase_unit,price_usd,coverage,tax_delivery_basis,source_ref,verification_status
+RP01,field shingles,GAF HDZ Weathered Wood model 0487900,HD,,,2026-12-03,bundle,42.97,33.33 sqft advertised,tax/delivery not verified; regular,S10,advertised_unlocalized
+RP02,field shingles,GAF HDZ Weathered Wood model 0487900,HD,,,2026-12-03,bundle,38.67,33.33 sqft advertised,tax/delivery not verified; minimum 39 bundles,S10,advertised_unlocalized_conditional
+RP03,field shingles,GAF HDZ Weathered Wood,LOWES,,,2026-12-03,bundle,51.98,33.33 sqft advertised,tax/delivery not verified; indexed ~2 months ago,S11,advertised_unlocalized_freshness_unverified
+RP04,roofing nails,Grip-Rite GRCR3DGAL 1-1/4 in 0.120 in electrogalvanized smooth shank,HD,,,2026-12-03,7200 nails,49.98,7200 nails,tax/delivery not verified; regular; job suitability pending,S12,advertised_unlocalized
+RP05,roofing nails,Grip-Rite GRCR3DGAL 1-1/4 in 0.120 in electrogalvanized smooth shank,HD,,,2026-12-03,7200 nails,34.99,7200 nails,tax/delivery not verified; min 3 boxes; suitability pending,S12,advertised_unlocalized_conditional
+RP06,roofing nailer,roofing nailer,OXON,Prince George's,20744,2026-12-03,8-hour rental,30,,tax/fees not verified; refundable deposit separately listed,S13,advertised_local_supplier
+RP07,compressor,1 HP electric,OXON,Prince George's,20744,2026-12-03,8-hour rental,33,,tax/fees not verified; compatibility pending,S13,advertised_local_supplier
+RP08,roofing nailer,Hitachi roofing coil nailer,BENS,Carroll,,2026-12-03,day rental,35,,tax/fees not verified; outside target,S14,advertised_regional_proxy
