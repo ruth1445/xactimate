@@ -1,0 +1,5 @@
+context_id,provider,geography,access_date,scope,low_usd_per_sq,high_usd_per_sq,source_id,eligibility,reason
+MC01,Apex Roofing,Maryland; Montgomery article,2026-12-03,asphalt roofing replacement; grade mix,350,700,S15,exclude,broader scope and grade mix; advertised range
+MC02,RooferMD,Central Maryland,2026-12-03,architectural shingles; full replacement context,450,650,S16,exclude,broader scope; advertised range
+MC03,AS Home Solutions,Maryland; Frederick-area context,2026-12-03,architectural shingles tear-off and replacement,500,875,S17,exclude,broader scope; advertised range; normalized from USD/sqft
+MC04,UD Roofing,Prince George's,2026-12-03,architectural asphalt full replacement,600,900,S18,exclude,broader scope; advertised range
