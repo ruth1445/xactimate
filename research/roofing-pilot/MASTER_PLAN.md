@@ -62,13 +62,13 @@ Updated 2026-12-03. Status labels: [x] completed implementation/research step; [
 ## 6. Bottom-up structural model
 - [~] 6.1 Material consumption and cost/SQ scenario
 - [~] 6.2 Equipment allocation scenario
-- [~] 6.3 Wage/benefits evidence; actual burden and overhead missing
-- [!] 6.4 Shared RLR estimation
-- [~] 6.5 Identifiability issue identified; regression pending
-- [!] 6.6 Effective yield calibration
-- [~] 6.7 Conditional labor cost calculation
+- [~] 6.3 Wage/benefits evidence and 2026 statutory payroll inputs; actual burden and overhead missing
+- [~] 6.4 Shared rate allocation and calibration methods implemented; actual local RLR blocked
+- [~] 6.5 Identifiability identified; through-origin OLS and weighted-ratio synthetic experiment implemented and tested
+- [~] 6.6 Pooled effective yield implemented; field calibration blocked
+- [~] 6.7 Conditional labor cost and attributable-hours allocation implemented
 - [~] 6.8 Partial combined resource cost ($136.58/SQ scenario)
-- [x] 6.9 Nine-case sensitivity experiment
+- [x] 6.9 Nine-case sensitivity experiment plus annual cost allocation scenarios
 - [ ] 6.10 Generalization across activities
 
 ## 7. Price reconciliation and uncertainty
@@ -153,3 +153,6 @@ Existing release-candidate implementation, not field validated:
 4. Professionally validated app: pending.
 
 Parallel tracks: A pricing research; B property/geometry; C construction/damage knowledge; D transparent documentation. Continue B/C/D with authorized data while A obtains independent evidence. Immediate focus: complete task 2.8, request anonymized actual job cost/time records, and obtain comparable supplier/contractor quotes. No outreach sent. No customer documents in this public repository. No estimated market price published.
+
+## WP04 progress (2026-12-03)
+Added [labor allocation and calibration](README_WP04.md), seven new tests, 2026 payroll-rule source table, two empty private-data collection schemas and synthetic experiment outputs. No empirical fitted rate or yield. Next: collect actual cost-pool and activity hours, or authorized subcontractor cost; continue practical invoice/report development independently. Work is on main; no deployment.
