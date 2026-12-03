@@ -1,0 +1,10 @@
+evidence_id,variable,value,unit,scope,reference_period,source_id,use_status
+E01,nominal_bundle_count,3,bundles/nominal SQ,GAF HDZ,page accessed 2026-12-03,S01,product specification
+E02,nominal_shingle_count,64,pieces/nominal SQ,GAF HDZ,page accessed 2026-12-03,S01,product specification
+E03,nominal_nail_count,256,nails/nominal SQ,GAF HDZ,page accessed 2026-12-03,S01,product specification
+E04,coverage_per_3_bundles,98.4,sqft,GAF HDZ inspected instruction version,accessed 2026-12-03,S02,verify actual packaging
+E05,roofer_hourly_median_wage,28.05,USD/hour,Washington metro,May 2025,S03,wage only; not RLR
+E06,construction_hourly_wages,36.13,USD/hour,US construction industry,June 2026,S04,national aggregate proxy only
+E07,construction_hourly_benefits,15.84,USD/hour,US construction industry,June 2026,S04,national aggregate proxy only
+E08,nailing_only_yield,4.89,SQ/person-hour,2016 paper example; two-person crew,2016,S05,external illustrative benchmark only
+E09,whole_project_yield,0.611,SQ/person-hour,2016 paper example; six-person crew; broader scope,2016,S05,not comparable to RFG-001; excluded as input
