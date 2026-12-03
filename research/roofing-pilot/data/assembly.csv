@@ -1,0 +1,6 @@
+activity_id,component,type,quantity_basis,nominal_quantity,unit,source_id,status
+RFG-001,GAF Timberline HDZ field shingles,material,nominal SQ,3,bundles,S01,manufacturer_nominal; S02 actual group coverage differs
+RFG-001,roofing nails,material,nominal SQ,256,nails,S01,standard pattern; verify specific job requirements
+RFG-001,roofing labor,labor,measured SQ,,person-hours,,missing_local_effective_yield
+RFG-001,routine tools / equipment,equipment,job or measured SQ,,USD,,missing_cost_and_allocation
+RFG-001,additional sealant if required,material,job,,quantity,S02,conditional; verify applicability; do not silently omit
