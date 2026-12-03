@@ -1,0 +1,6 @@
+# Core measurement and analysis scripts use Python standard library only.
+# Optional notebook tooling; version constraints intentionally not pinned in this research snapshot.
+pandas
+nbformat
+nbclient
+ipykernel
