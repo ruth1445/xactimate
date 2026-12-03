@@ -1,0 +1,11 @@
+parameter,value,unit,applicability,source_url
+social_security_employer,0.062,fraction,covered wages per employee up to annual cap,https://www.irs.gov/taxtopics/tc751
+social_security_wage_cap,184500,USD/year,2026 per employee,https://www.irs.gov/taxtopics/tc751
+medicare_employer,0.0145,fraction,covered wages; no wage cap; additional Medicare has no employer match,https://www.irs.gov/taxtopics/tc751
+futa_gross_rate,0.06,fraction,covered wages subject to FUTA,https://www.irs.gov/publications/p15
+futa_full_credit_net_rate,0.006,fraction,conditional on eligibility for full credit; actual rate needed,https://www.irs.gov/publications/p15
+futa_wage_cap,7000,USD/year,per employee,https://www.irs.gov/publications/p15
+md_ui_rate_low,0.003,fraction,2026 contributory employers; actual employer rate required,https://www.labor.maryland.gov/unemployment-insurance/employer-agent/tax-rate.shtml
+md_ui_rate_high,0.075,fraction,2026 contributory employers; actual employer rate required,https://www.labor.maryland.gov/unemployment-insurance/employer-agent/tax-rate.shtml
+md_ui_wage_cap,8500,USD/year,per employee,https://www.labor.maryland.gov/unemployment-insurance/employer-agent/tax-rate.shtml
+ecec_benefit_scope,,text,includes legally required benefits; no double counting,https://www.bls.gov/ecec/home.htm
