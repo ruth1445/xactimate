@@ -1,0 +1,12 @@
+field_or_parameter,definition,unit,source_or_status
+measured_sq,physical sloped area divided by 100,SQ,field measurement
+billable_sq,approved invoice quantity; not inferred from purchases,SQ,contractor convention pending
+purchase_bundles,whole bundle approximation using coverage and waste,bundles,manufacturer+assumption
+direct_person_hours,sum worker time directly on defined activity,person-hours,field log
+support_person_hours,allocated supporting time for same activity only,person-hours,field log
+effective_yield,measured SQ / (direct+support hours),SQ/person-hour,derived
+RLR,retail labor rate; wage+burden+labor overhead on compatible basis,USD/person-hour,missing
+M,material cost allocated per measured SQ,USD/SQ,missing local prices
+E,equipment cost allocated per measured SQ,USD/SQ,missing
+P,comparable installed price per measured SQ,USD/SQ,missing independent quotes
+MC,positive market-price residual if scope aligned; not causal proof,USD/SQ,not estimable yet
