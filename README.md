@@ -41,18 +41,16 @@ Create a project, enter independently sourced prices in the price library, add t
 
 USD, quantity precision of three decimal places, unit prices to two places. Each line is rounded half-up to cents before summing. Tax, overhead and profit each apply independently to the direct-cost subtotal; the default is zero. This is a configurable prototype, not a jurisdiction-specific or insurer-approved calculation. Validate the methodology with your actual requirements before professional use. No depreciation, deductible, tax exemptions, separate taxable labor/material rules, or insurance-specific file export yet.
 
-## Deployment preparation (not provisioned)
+## Deployment, security and backups (Phase 4, not provisioned)
 
-The Render blueprint describes a paid starter web service with persistent storage. Review pricing before creating resources. Use a private repository and connect it to Render. Set DJANGO_ALLOWED_HOSTS to the intended host name(s) without scheme, and DJANGO_CSRF_TRUSTED_ORIGINS to corresponding HTTPS origins. Render's external hostname is added automatically. The secret is generated on Render; never commit it. SQLite must remain at /var/data/db.sqlite3. Migrations run at service start; back up before changes. Run python manage.py createsuperuser from the service shell once the database has been initialized. Create only the intended owner's login.
+The repository is prepared for one authorized user on Render (paid instance, persistent disk at `/var/data`) behind a custom domain and, optionally, Cloudflare Access with MFA. **No hosting, DNS, Access application or offsite backup has been created.** Applying `render.yaml` or changing DNS is a manual decision.
 
-Before any real customer data is entered:
-- Configure HTTPS, custom domain DNS, an email-restricted access gateway (e.g. Cloudflare Access), and MFA; prevent direct-origin bypass, including disabling the default hostname or enforcing gateway identity at the origin.
-- Add login rate limiting, set a strong unique password, review Django deployment checks and confirm all routes are protected.
-- Configure encrypted offsite SQLite backups via the SQLite online backup API, and test restoration. Disk snapshots alone are not a full backup policy.
-- Verify provider and customer data handling requirements; avoid uploading sensitive material to external services.
-- Validate calculations and PDFs with anonymized real estimates, including tax treatment and carrier acceptance.
+- [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md): exact Render setup, custom-domain DNS, HTTPS, Cloudflare Access and MFA, backup scheduling, deploy and rollback steps.
+- [docs/SECURITY.md](docs/SECURITY.md): which controls the app implements and which still need provider configuration.
+- [docs/BACKUP_RESTORE.md](docs/BACKUP_RESTORE.md): online SQLite and photo backups, integrity checks, the safe restore procedure.
+- [docs/RELEASE_CHECKLIST.md](docs/RELEASE_CHECKLIST.md): everything to tick before real customer data is entered.
 
-For production use, review dependencies and security configuration. The blueprint is a starting point, not a deployed or security-audited application. No paid resources have been created by adding this file.
+Operational commands: `backup_data`, `verify_backup`, `restore_backup` (dry run unless `--apply --confirm`), `check_production`. The production settings refuse to start with an unsafe configuration. `/healthz` exposes only `{"status": ...}`.
 
 ## Phase 2
 
@@ -64,6 +62,10 @@ Run pip install -r requirements.txt and python manage.py migrate after upgrading
 
 See PHASE2_TEMPLATES.md and docs/PHASE2_CLAUDE.md for module details.
 
-## Next phases
+## Phase 3 and 4 (integrated release candidate)
 
-Room geometry and interactive sketching, optional assistance with human review. Insurer interoperability and licensed regional prices require separate authorization and validation.
+- Measurements and persistent floor plan sketching: see docs/PHASE3_MEASUREMENTS.md and docs/PHASE3_SKETCH.md.
+- Professional PDF/CSV reports, company branding and price imports: see docs/PHASE4_REPORTS.md.
+- Production security and backups: see the deployment and release checklist above.
+- Floor plan uses the real measurements API; same-origin static assets are served by WhiteNoise in production. Collect static assets before serving production traffic.
+- Optional AI and irregular/3D geometry are deferred. Verify browser flows, calculations, provider configuration and backups before real data.

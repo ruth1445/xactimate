@@ -1,0 +1,26 @@
+source_id,title,url,scope_or_limit
+S01,GAF Timberline HDZ product specifications,https://www.gaf.com/en-us/roofing-materials/residential-roofing-materials/shingles/timberline-hdz,nominal specifications
+S02,GAF Timberline HDZ installation instructions,https://images.thdstatic.com/catalog/pdfImages/6b/6b76d0df-492c-4539-8242-3fd5c2553291.pdf,inspected page 1; coverage for particular packaging
+S03,O*NET roofers wage data (BLS May 2025),https://www.onetonline.org/link/localwages/47-2181.00?st=DC,metro hourly percentiles
+S04,BLS employer compensation by industry,https://www.bls.gov/charts/employer-costs-for-employee-compensation/costs-by-industry.htm,US construction aggregate June 2026
+S05,Arnold 2016 Asphalt Shingle Roofing Process,https://www.researchgate.net/publication/303398302_An_Assessment_of_the_Asphalt_Shingle_Roofing_Process_for_Residential_Buildings,"section 3.1; example, not local measurement"
+S06,BLS Maryland county to metro mapping,https://www.bls.gov/OES/2025/may/md_counties.htm,all three counties in Washington metro
+S07,Maryland Home Improvement Commission,https://labor.maryland.gov/license/mhic/,potential provider verification; no quotations
+S10,Home Depot GAF Weathered Wood listings,https://www.homedepot.com/b/Building-Materials/GAF/Weathered-Wood/N-5yc1vZaqnsZllZ1z13h7j,regular and 39+ bulk tiers; store not verified
+S11,Lowe’s GAF Weathered Wood roofing system,https://www.lowes.com/collections/GAF-GAF-Timberline-HDZ-Weathered-Wood-Shingles-Lifetime-Roofing-System/GR_16894,advertised bundle price; store not verified; indexed about two months ago
+S12,Home Depot coil nail listings,https://www.homedepot.com/b/Hardware-Fasteners-Nails-Roofing-Nails/Exterior/11-gauge/7200/N-5yc1vZc28dZ1z10rk0Z1z17e31Z1z1splq,regular and 3+ box tiers; store not verified
+S13,Oxon Hill Rentals air tools,https://www.oxonhillrentals.com/aircompressorsairtools,Fort Washington MD; published rates; equipment compatibility not checked
+S14,Ben’s Rental nailers,https://bensrental.com/equipment.asp?action=category&category=70,"Westminster MD, outside target counties"
+S15,Apex Roofing Montgomery price guide,https://www.apexdmv.com/blog/roof-replacement-cost-montgomery-county-md-2026,marketing range; broader scope and grade mix
+S16,RooferMD central Maryland price guide,https://midatlanticremodelingco.com/roof-replacement-cost-maryland/,full replacement context; broader scope
+S17,AS Home Solutions Maryland price guide,https://ashomesolutionsmd.com/resources/roof-replacement-cost-maryland,Frederick-area full replacement; not a quote
+S18,UD Roofing Prince George’s service page,https://udroofing.com/service-area/prince-georges-county-md/,advertised full replacement range; not a quote
+S19,O*NET Maryland roofers wage percentiles,https://www.onetonline.org/link/localwages/47-2181.00?p=hourly&st=MD,BLS May 2025; same metro data as S03
+S20,ABC Supply branch directory,https://www.abcsupply.com/locations/,branch leads; no prices obtained
+S21,ABC Supply Frederick branch,https://www.abcsupply.com/location/frederick-MD-21703-7156/,GAF supplier lead; no prices obtained
+S22,Home Depot Hyattsville,https://www.homedepot.com/l/Hyattsville/MD/Hyattsville/20782/2564,"store lead, no local prices verified"
+S23,Home Depot Frederick,https://www.homedepot.com/l/Frederick/MD/Frederick/21704/2559,"store lead, no local prices verified"
+S24,Home Depot Rockville area stores,https://www.homedepot.com/l/MD/Rockville/MDkkIeFz,"store leads, no local prices verified"
+S25,Maryland Department of Labor prevailing wage FAQs,https://www.dllr.state.md.us/labor/prev/prevwagefaqs.shtml,"Group 5: Frederick, Montgomery, Prince George’s; public works wage grouping, not proof of common residential pricing"
+S26,Prince George’s County 2026 building construction wage schedule,https://www.princegeorgescountymd.gov/sites/default/files/media-document/2026%20Wage%20Determination%20Publication-Building%20Prevailing%20Wage%20Rates-FINAL.pdf,"Page 2; effective 2026-02-10; public works, not private residential billing rate"
+S27,Bay Area Exteriors Maryland roofing cost guide,https://www.bayareaexteriorsmd.com/cost-of-new-roof-per-square-foot-maryland-guide/,Talbot County / broad replacement labor includes separately scoped tasks; outside pilot

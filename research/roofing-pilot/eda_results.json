@@ -1,0 +1,78 @@
+{
+  "reference_measured_sq": "20",
+  "bundle_count": 68,
+  "resource_rows": 8,
+  "distinct_resource_providers": 4,
+  "shingle_price_rows": 3,
+  "shingle_providers": 2,
+  "localized_equipment_rows": 2,
+  "localized_shingle_rows": 0,
+  "context_ranges_excluded": 4,
+  "quote_rows": 0,
+  "field_productivity_rows": 0,
+  "regular_shingle_spread_usd_bundle": "9.01",
+  "bulk_savings_usd_reference_job": "292.40",
+  "regular_shingle_spread_usd_reference_job": "612.68",
+  "bulk_partial_resource_cost_usd_sq": "136.58",
+  "benefit_proxy_ratio": "0.4384",
+  "metro_median_plus_proxy_benefits_usd_hr": "40.35",
+  "pg_public_works_wage_fringe_usd_hr": "48.27",
+  "sensitivity": [
+    {
+      "assumed_rlr_usd_hr": "40",
+      "assumed_effective_yield_sq_person_hr": "0.5",
+      "labor_usd_sq": "80.00",
+      "modeled_components_usd_sq": "216.58"
+    },
+    {
+      "assumed_rlr_usd_hr": "40",
+      "assumed_effective_yield_sq_person_hr": "1",
+      "labor_usd_sq": "40.00",
+      "modeled_components_usd_sq": "176.58"
+    },
+    {
+      "assumed_rlr_usd_hr": "40",
+      "assumed_effective_yield_sq_person_hr": "2",
+      "labor_usd_sq": "20.00",
+      "modeled_components_usd_sq": "156.58"
+    },
+    {
+      "assumed_rlr_usd_hr": "60",
+      "assumed_effective_yield_sq_person_hr": "0.5",
+      "labor_usd_sq": "120.00",
+      "modeled_components_usd_sq": "256.58"
+    },
+    {
+      "assumed_rlr_usd_hr": "60",
+      "assumed_effective_yield_sq_person_hr": "1",
+      "labor_usd_sq": "60.00",
+      "modeled_components_usd_sq": "196.58"
+    },
+    {
+      "assumed_rlr_usd_hr": "60",
+      "assumed_effective_yield_sq_person_hr": "2",
+      "labor_usd_sq": "30.00",
+      "modeled_components_usd_sq": "166.58"
+    },
+    {
+      "assumed_rlr_usd_hr": "80",
+      "assumed_effective_yield_sq_person_hr": "0.5",
+      "labor_usd_sq": "160.00",
+      "modeled_components_usd_sq": "296.58"
+    },
+    {
+      "assumed_rlr_usd_hr": "80",
+      "assumed_effective_yield_sq_person_hr": "1",
+      "labor_usd_sq": "80.00",
+      "modeled_components_usd_sq": "216.58"
+    },
+    {
+      "assumed_rlr_usd_hr": "80",
+      "assumed_effective_yield_sq_person_hr": "2",
+      "labor_usd_sq": "40.00",
+      "modeled_components_usd_sq": "176.58"
+    }
+  ],
+  "market_estimate": null,
+  "reason": "No scope-matched independent installed-price quotes; no local verified RLR or yield. No population inference, clustering, CI or trained model."
+}

@@ -1,0 +1,11 @@
+provider_id,provider,county_or_scope,location,source_id,requested_data,contact_status
+ABC-R,ABC Supply,Montgomery,Rockville,S20,same SKU quote at reference quantity,not contacted
+ABC-H,ABC Supply,Prince George's,Hyattsville,S20,same SKU quote at reference quantity,not contacted
+ABC-F,ABC Supply,Frederick,Frederick,S21,same SKU quote at reference quantity,not contacted
+HD-H,Home Depot,Prince George's,Hyattsville,S22,same SKU store-specific quote,not contacted
+HD-F,Home Depot,Frederick,Frederick,S23,same SKU store-specific quote,not contacted
+HD-R,Home Depot,Montgomery,Rockville area,S24,same SKU store-specific quote,not contacted
+APEX,Apex Roofing,Montgomery; Frederick,service area,S15,RFG-001 line item quote,not contacted
+RMD,RooferMD,all three counties,service area,S16,RFG-001 line item quote,not contacted
+ASHS,AS Home Solutions,Frederick-area,service area,S17,RFG-001 line item quote,not contacted
+UD,UD Roofing,Prince George's,service area,S18,RFG-001 line item quote,not contacted

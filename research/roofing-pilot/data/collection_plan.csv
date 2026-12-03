@@ -1,0 +1,10 @@
+task,status,acceptance_criterion,next_action
+3.1 Source inventory,draft complete,source ID and URL for each observation,extend supplier and provider frame
+3.2 Variable definitions,draft complete,units scope dates and cost inclusions,confirm 2.8 with uncle
+3.3 Sampling design,pilot designed,separate provider frame and holdout before fitting,select diverse independent providers; document nonresponse
+3.4-3.9 Dataset creation,schemas available,resource prices wages productivity quotes reference jobs separately,collect genuine job records and expand schemas as needed
+3.10 Materials and equipment,partial,current location-verified prices and job allocation,verify 3 local branches and exact SKU/quantity
+3.11 Wages burden overhead,partial,local RLR on compatible person-hour basis,collect actual labor cost or bill rate breakdown
+3.12 Productivity,blocked on field data,activity-specific person-hours and measured SQ,request anonymized time logs
+3.13 Contractor quotes,no eligible observations,scope-matched independent prices from providers,send research request with explicit standardized scenario
+3.14 Provenance,partial,date locality independence usage rights documented,verify terms before broader automation or redistribution

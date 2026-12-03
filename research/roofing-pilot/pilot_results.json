@@ -1,0 +1,46 @@
+{
+  "shingle_scenarios": [
+    {
+      "observation_id": "RP02",
+      "bundles": 68,
+      "shingle_expenditure_usd": "2629.56",
+      "per_measured_sq_usd": "131.48",
+      "status": "unlocalized scenario; not installed price"
+    },
+    {
+      "observation_id": "RP01",
+      "bundles": 68,
+      "shingle_expenditure_usd": "2921.96",
+      "per_measured_sq_usd": "146.10",
+      "status": "unlocalized scenario; not installed price"
+    },
+    {
+      "observation_id": "RP03",
+      "bundles": 68,
+      "shingle_expenditure_usd": "3534.64",
+      "per_measured_sq_usd": "176.73",
+      "status": "unlocalized scenario; not installed price"
+    }
+  ],
+  "illustrative_nail_purchase": {
+    "nominal_nails_with_allowance": "5632.0",
+    "box_price_usd": "49.98",
+    "allocated_consumed_cost_usd": "39.10",
+    "warning": "nominal nail allowance not verified; purchase and allocated use differ"
+  },
+  "equipment_scenario": {
+    "one_nailer_plus_one_compressor_8h_usd": "63",
+    "per_measured_sq_usd": "3.15",
+    "warning": "not a verified equipment assembly"
+  },
+  "counts": {
+    "resource_price_rows": 8,
+    "local_supplier_price_rows": 2,
+    "local_shingle_price_rows": 0,
+    "eligible_quotes": 0,
+    "excluded_context_ranges": 4,
+    "field_productivity_rows": 0
+  },
+  "installed_price": null,
+  "reason": "No eligible installed quotes or verified RLR and effective yield."
+}

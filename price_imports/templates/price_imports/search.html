@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block title %}Search prices · Estimate Desk{% endblock %}{% block content %}
+<div class="top"><div><a href="{% url 'prices' %}">Price library</a><h1>Search &amp; filter prices</h1><p class="muted">{{ page.paginator.count }} of {{ total }} price{{ total|pluralize }} shown.</p></div><div class="actions"><a class="button" href="{% url 'price_imports:upload' %}">Import CSV</a></div></div>
+<section class="panel"><form method="get" class="actions" style="margin-bottom:15px">
+<input name="q" value="{{ form.q.value|default:'' }}" placeholder="Activity, category or source" aria-label="Search" style="max-width:260px">
+<select name="category" aria-label="Category" style="width:auto">{% for v, l in form.fields.category.choices %}<option value="{{ v }}"{% if form.category.value == v %} selected{% endif %}>{{ l }}</option>{% endfor %}</select>
+<select name="region" aria-label="Region" style="width:auto">{% for v, l in form.fields.region.choices %}<option value="{{ v }}"{% if form.region.value == v %} selected{% endif %}>{{ l }}</option>{% endfor %}</select>
+<select name="batch" aria-label="Import" style="width:auto">{% for v, l in form.fields.batch.choices %}<option value="{{ v }}"{% if form.batch.value == v %} selected{% endif %}>{{ l }}</option>{% endfor %}</select>
+<button class="secondary">Filter</button><a href="{% url 'price_imports:search' %}">Reset</a></form>
+{% if form.errors %}<p class="errorlist">Some filters were not recognised and were ignored.</p>{% endif %}
+<div class="scroll"><table><thead><tr><th>Activity</th><th>Unit</th><th class="number">Unit cost</th><th>Source</th><th>Region</th><th>Updated</th><th></th></tr></thead><tbody>
+{% for item in page %}<tr><td><small>{{ item.category }}</small><br>{{ item.description }}</td><td>{{ item.unit }}</td><td class="number"><strong>${{ item.unit_price|floatformat:2 }}</strong></td><td>{{ item.source }}</td><td>{{ item.region|default:"—" }}</td><td>{{ item.updated_at|date:"M j, Y" }}</td><td><a href="{% url 'price_edit' item.pk %}">Edit</a></td></tr>
+{% empty %}<tr><td class="empty" colspan="7">No prices match these filters.</td></tr>{% endfor %}</tbody></table></div>
+{% if page.has_other_pages %}<p class="actions">{% if page.has_previous %}<a href="?{{ params }}&amp;page={{ page.previous_page_number }}">Previous</a>{% endif %}<span>Page {{ page.number }} of {{ page.paginator.num_pages }}</span>{% if page.has_next %}<a href="?{{ params }}&amp;page={{ page.next_page_number }}">Next</a>{% endif %}</p>{% endif %}</section>
+{% endblock %}

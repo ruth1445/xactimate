@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}Try again later | Estimate Desk{% endblock %}{% block content %}
+<section class="panel login" role="alert"><h1>Too many sign-in attempts.</h1>
+<p class="muted">Sign-in is paused for about {{ minutes }} minute{{ minutes|pluralize }}. Wait, then try again.</p>
+<a class="button secondary" href="{% url 'login' %}">Back to sign in</a></section>{% endblock %}

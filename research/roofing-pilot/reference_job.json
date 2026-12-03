@@ -1,0 +1,23 @@
+{
+  "id": "REF-RFG-001",
+  "activity_id": "RFG-001",
+  "counties": [
+    "Prince George's",
+    "Montgomery",
+    "Frederick"
+  ],
+  "state": "MD",
+  "surface_sqft": 2000,
+  "pitch_rise_per_12": 4,
+  "stories": 1,
+  "roof_type": "gable",
+  "roof_planes": 2,
+  "valleys": 0,
+  "penetrations": null,
+  "access": "ordinary",
+  "substrate": "prepared",
+  "reference_product": "GAF Timberline HDZ",
+  "waste_fraction_scenario": 0.1,
+  "billing_quantity_convention": null,
+  "status": "proposed_reference_not_population_average"
+}

@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block content %}
+<div class="top"><div><a href="{% url 'measurements:index' project.pk %}">Back to measurements</a><h1>Add measured line to estimate</h1></div></div>
+<section class="panel form-panel"><p class="muted">Choose a room quantity and a price library item with the same unit. You will see the quantity and amount before anything is added.</p><form method="post">{% csrf_token %}{{ form.as_p }}<div class="actions"><button>Preview</button><a class="button secondary" href="{% url 'measurements:index' project.pk %}">Cancel</a></div></form></section>
+{% endblock %}

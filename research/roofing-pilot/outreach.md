@@ -1,0 +1,10 @@
+# Draft research requests (not sent)
+
+## Supplier
+I'm researching roofing material costs in Montgomery, Prince George's and Frederick counties for a small independent estimating project. Could you provide a dated price for 68 bundles of GAF Timberline HDZ Weathered Wood (model 0487900, if available), and one box of compatible 1-1/4-inch coil roofing nails (7,200 count, if suitable)? Please specify actual bundle coverage, bulk price threshold, pickup branch, delivery charges, taxes, and whether the quote is retail or contractor-account pricing. If a different package or product is available, please specify. This is a research request, not an order.
+
+## Contractor
+I'm researching local roofing prices for an independent estimating project. For comparison, could you share a nonbinding indicative price for supplying and installing standard laminated asphalt field shingles and fasteners on a prepared one-story, 20 measured SQ, 4:12 simple gable roof (two planes, no valleys, assume no penetrations, ordinary access), with underlayment/starter/accessories already provided or priced separately? Exclude tear-off, deck repairs, underlayment, flashing, ridge caps/vents, special surcharges and disposal; identify general markup, taxes and permits separately if applicable. Please state the service ZIP, price date, measured vs billed SQ, waste treatment, and any differences from this scope. If you only quote full replacement, an itemized example with permission and no client identifiers would be useful. This is research, not a job booking. Participation is voluntary. Ask permission before reusing attributed data.
+
+## Uncle: actual job data (authorized/anonymized only)
+A supplier receipt, measured area, actual purchased and billed quantities, actual crew person-hours on field shingles and supporting work separately, actual labor/subcontractor cost and equipment allocation, plus final itemized invoice if available. No customer names, addresses or claim numbers are needed for research. Confirm the pilot activity boundaries and reference conditions first.

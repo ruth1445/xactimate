@@ -1,0 +1,6 @@
+source_id,reference_period,geography,occupation,percentile,usd_per_hour,interpretation
+S19,May 2025,Washington-Arlington-Alexandria metro,Roofers 47-2181,10,22.7,aggregate employee wage; not RLR or independent county observation
+S19,May 2025,Washington-Arlington-Alexandria metro,Roofers 47-2181,25,23.82,aggregate employee wage; not RLR or independent county observation
+S19,May 2025,Washington-Arlington-Alexandria metro,Roofers 47-2181,50,28.05,aggregate employee wage; not RLR or independent county observation
+S19,May 2025,Washington-Arlington-Alexandria metro,Roofers 47-2181,75,35.51,aggregate employee wage; not RLR or independent county observation
+S19,May 2025,Washington-Arlington-Alexandria metro,Roofers 47-2181,90,38.27,aggregate employee wage; not RLR or independent county observation

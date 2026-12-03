@@ -1,20 +1,46 @@
+# Render Blueprint for Estimate Desk (single authorized user). Adding this file creates nothing;
+# resources are created only when someone applies the Blueprint in the Render dashboard.
+# A persistent disk requires a paid instance type. See docs/DEPLOYMENT.md before applying.
 services:
   - type: web
     name: estimate-desk
     runtime: python
     plan: starter
+    autoDeploy: false            # deploy deliberately after CI passes and a backup exists
     buildCommand: pip install -r requirements.txt
-    startCommand: python manage.py migrate --noinput && gunicorn config.wsgi:application --workers 1 --bind 0.0.0.0:$PORT
+    startCommand: bash scripts/start.sh
+    healthCheckPath: /healthz
     disk:
       name: estimate-data
       mountPath: /var/data
       sizeGB: 10
     envVars:
+      - key: PYTHON_VERSION     # set to a current, supported 3.12.x or 3.13.x patch release
+        sync: false
       - key: DJANGO_SECRET_KEY
         generateValue: true
       - key: DATABASE_PATH
         value: /var/data/db.sqlite3
-      - key: DJANGO_ALLOWED_HOSTS
+      - key: PRIVATE_FILES_PATH
+        value: /var/data/private
+      - key: BACKUP_DIR
+        value: /var/data/backups
+      - key: BACKUP_KEEP
+        value: "7"
+      - key: BACKUP_SCHEDULE_ENABLED
+        value: "1"
+      - key: BACKUP_SCHEDULE_UTC_HOUR
+        value: "7"
+      - key: DJANGO_ALLOWED_HOSTS          # e.g. estimates.example.com
         sync: false
-      - key: DJANGO_CSRF_TRUSTED_ORIGINS
+      - key: DJANGO_CSRF_TRUSTED_ORIGINS   # e.g. https://estimates.example.com
+        sync: false
+      # Cloudflare Access origin validation. Leave CF_ACCESS_ENABLED=0 until Access is configured.
+      - key: CF_ACCESS_ENABLED
+        value: "0"
+      - key: CF_ACCESS_TEAM_DOMAIN         # <team>.cloudflareaccess.com
+        sync: false
+      - key: CF_ACCESS_AUD                 # Access application Audience (AUD) tag
+        sync: false
+      - key: CF_ACCESS_ALLOWED_EMAILS      # the single authorized e-mail address
         sync: false

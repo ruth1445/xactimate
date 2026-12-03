@@ -8,6 +8,6 @@
 {% if photo.room %}<small>{{ photo.room }}</small><br>{% endif %}<strong>{{ photo.caption|default:"No caption" }}</strong>{% if photo.notes %}<p class="notes"><small>{{ photo.notes }}</small></p>{% endif %}
 <p><small>{{ photo.uploaded_at|date:"M j, Y" }}{% if not photo.include_in_report %} · excluded from PDF{% endif %}</small></p>
 <div class="actions"><a href="{% url 'photo_edit' project.pk photo.pk %}">Edit</a><a href="{% url 'photo_download' project.pk photo.pk %}">Download</a>
-<form class="inline" method="post" action="{% url 'photo_delete' project.pk photo.pk %}" onsubmit="return confirm('Permanently delete this photograph?')">{% csrf_token %}<button class="danger">Delete</button></form></div></div>{% endfor %}</div>
+<form class="inline" method="post" action="{% url 'photo_delete' project.pk photo.pk %}" data-confirm="Permanently delete this photograph?">{% csrf_token %}<button class="danger">Delete</button></form></div></div>{% endfor %}</div>
 {% else %}<p class="empty">No photographs yet.</p>{% endif %}</section>
 {% endblock %}
