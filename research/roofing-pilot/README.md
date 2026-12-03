@@ -25,3 +25,6 @@ One anonymized completed job: measured roof area and pitch, invoices/receipts wi
 
 ## Repository snapshot
 The consolidated WP03 research tree includes the previous two packages' files, not duplicate ZIPs. Earlier README files are historical snapshots. The current app is not connected to these experimental prices. See MASTER_PLAN.md and RESEARCH_NOTES.md for project context and status.
+
+## Work package 04 update
+See [README_WP04.md](README_WP04.md) for the new labor cost allocation and calibration model, statutory input research, synthetic examples, and seven passing new unit tests. No empirical local rate or productivity has been established. Run `python labor_model.py` to reproduce the experiment.
