@@ -1,0 +1,27 @@
+{
+  "status": "synthetic demonstration; not a calibrated local RLR or installed price",
+  "annual_wages": "56100.00",
+  "payroll_taxes": {
+    "social_security": "3478.20",
+    "medicare": "813.45",
+    "futa": "42.00",
+    "md_ui": "170.00"
+  },
+  "wage_plus_tax_subtotal": "60603.65",
+  "assumed_workers_comp": 4500,
+  "assumed_other_benefits": 6000,
+  "assumed_labor_overhead": 6000,
+  "allocated_rate_by_attributable_hours": {
+    "1200": "64.25",
+    "1600": "48.19",
+    "1800": "42.84"
+  },
+  "pooled_yield_example": "0.6",
+  "unweighted_job_yield_example": "0.75",
+  "shared_rate_fit_example": {
+    "ratio": "61.00",
+    "ols_origin": "62.11"
+  },
+  "calibrated_local_rate": null,
+  "calibrated_local_yield": null
+}
