@@ -28,3 +28,6 @@ The consolidated WP03 research tree includes the previous two packages' files, n
 
 ## Work package 04 update
 See [README_WP04.md](README_WP04.md) for the new labor cost allocation and calibration model, statutory input research, synthetic examples, and seven passing new unit tests. No empirical local rate or productivity has been established. Run `python labor_model.py` to reproduce the experiment.
+
+## Work package 05 update
+See [README_WP05.md](README_WP05.md), [roofing catalogue](data/roofing_catalogue.csv), and [sample estimate](SAMPLE_ESTIMATE.md). Run `python roofing_estimate.py` to regenerate the fictional estimate and `python -m unittest test_roofing_estimate -v` for ten new tests. No approved pricing or production app changes.
