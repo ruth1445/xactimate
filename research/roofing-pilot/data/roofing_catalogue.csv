@@ -1,0 +1,17 @@
+activity_id,description,unit,quantity_key,included,excluded
+RFG-001,Supply and install laminated asphalt field shingles,SQ,field_install_sq,Shingles fasteners ordinary fitting and installation,Removal underlayment accessories disposal special conditions
+RFG-002,Remove existing asphalt field shingles,SQ,field_remove_sq,One existing layer tear-off and staging,Underlayment removal disposal additional layers
+RFG-003,Remove existing underlayment,SQ,underlay_remove_sq,Remove existing underlayment and stage debris,Shingle removal disposal
+RFG-004,Install synthetic underlayment,SQ,underlay_install_sq,Underlayment fasteners and installation,Separate leak barrier and removal
+RFG-005,Install self-adhered leak barrier,SQ,barrier_install_sq,Membrane and installation,Other underlayment; overlapping coverage must be reviewed
+RFG-006,Replace starter strips,LF,starter_lf,Remove existing starter if present and install new starter,Field shingles disposal
+RFG-007,Replace metal drip edge,LF,drip_lf,Remove existing edge if present and install new edge,Starter strips other flashing disposal
+RFG-008,Replace hip and ridge caps,LF,cap_lf,Remove existing caps if present and install new caps,Ridge vent disposal
+RFG-009,Replace ridge ventilation,LF,vent_lf,Remove existing vent if present and install new vent on approved opening,Ridge caps new opening design disposal
+RFG-010,Replace pipe flashing,EA,pipe_flashing_count,Remove existing boot if present and install compatible boot,Pipe repair structural work disposal
+RFG-011,Replace damaged roof decking,SF,deck_replace_sf,Remove affected decking and install approved replacement,Structural framing repair disposal
+RFG-012,Incremental steep roof labor,SQ,steep_sq,Incremental labor for explicitly reviewed applicable area,Base labor equipment already priced
+RFG-013,Incremental high roof labor,SQ,high_sq,Incremental labor for explicitly reviewed applicable area,Base labor duplicate access charges
+RFG-014,Haul and dispose of roofing debris,JOB,disposal_jobs,Approved loading haul and disposal charge,Removal already included in tear-off lines
+RFG-015,Replace step flashing,LF,step_flashing_lf,Remove existing if present and install approved step flashing,Siding repair other flashing disposal
+RFG-016,Replace valley flashing,LF,valley_flashing_lf,Remove existing if present and install approved valley flashing,Leak barrier field shingles disposal
