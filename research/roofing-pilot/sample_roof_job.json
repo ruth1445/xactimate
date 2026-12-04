@@ -1,0 +1,19 @@
+{
+  "status": "fictional demonstration, not an actual job",
+  "geometry": {"surface_sq": 20, "eave_lf": 80, "rake_lf": 100, "ridge_lf": 40, "hip_lf": 0},
+  "quantities": {"field_install_sq":20,"field_remove_sq":20,"underlay_remove_sq":20,"underlay_install_sq":16,"barrier_install_sq":4,"starter_lf":180,"drip_lf":180,"cap_lf":40,"vent_lf":30,"pipe_flashing_count":1,"deck_replace_sf":0,"steep_sq":0,"high_sq":0,"disposal_jobs":1,"step_flashing_lf":0,"valley_flashing_lf":0},
+  "rates": {
+    "RFG-001":{"material":140,"labor":100,"equipment":10,"source":"fictional scenario"},
+    "RFG-002":{"material":0,"labor":45,"equipment":5,"source":"fictional scenario"},
+    "RFG-003":{"material":0,"labor":12,"equipment":0,"source":"fictional scenario"},
+    "RFG-004":{"material":20,"labor":15,"equipment":0,"source":"fictional scenario"},
+    "RFG-005":{"material":60,"labor":25,"equipment":0,"source":"fictional scenario"},
+    "RFG-006":{"material":1.5,"labor":1,"equipment":0,"source":"fictional scenario"},
+    "RFG-007":{"material":2,"labor":2,"equipment":0,"source":"fictional scenario"},
+    "RFG-008":{"material":4,"labor":3,"equipment":0,"source":"fictional scenario"},
+    "RFG-009":{"material":5,"labor":4,"equipment":0,"source":"fictional scenario"},
+    "RFG-010":{"material":25,"labor":65,"equipment":0,"source":"fictional scenario"},
+    "RFG-014":{"material":0,"labor":100,"equipment":350,"source":"fictional scenario"}
+  },
+  "material_tax_pct":6,"overhead_pct":10,"profit_pct":10,"markup_base":"direct_plus_material_tax"
+}
