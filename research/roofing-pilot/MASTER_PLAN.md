@@ -1,6 +1,6 @@
 # Estimate Desk master plan
 
-Updated 2026-12-03. Status labels: [x] completed implementation/research step; [~] partial/provisional; [ ] pending; [!] blocked by missing evidence. None of the research pricing is approved for professional use.
+Updated 2026-12-04. Status labels: [x] completed implementation/research step; [~] partial/provisional; [ ] pending; [!] blocked by missing evidence. None of the research pricing is approved for professional use.
 
 ## 1. Problem formulation and domain research
 - [x] 1.1 Understand reported workflow
@@ -18,8 +18,8 @@ Updated 2026-12-03. Status labels: [x] completed implementation/research step; [
 - [~] 2.2 Define inclusions/exclusions; drafted
 - [~] 2.3 Reference job size/pitch/complexity; drafted
 - [x] 2.4 Measurement and conversion helpers; tests pass
-- [~] 2.5 Resource components; local inputs missing
-- [~] 2.6 First assembly drafted
+- [~] 2.5 Resource components; catalogue expanded to 16 activities; local inputs missing
+- [~] 2.6 First assembly drafted; expanded activity scope definitions and reviewed-quantity worksheet implemented; professional validation pending
 - [~] 2.7 Productivity evidence located; local rate missing
 - [ ] 2.8 Professional validation of definitions and quantities
 
@@ -111,7 +111,7 @@ Existing release-candidate implementation, not field validated:
 - [ ] 10.6 Separate damage cause/source/affected locations
 - [ ] 10.7 Spatial relationships
 - [ ] 10.8 Damage/material/activity ontology
-- [~] 10.9 Roofing geometry helpers researched; app integration pending
+- [~] 10.9 Standalone roofing geometry and quantity validation implemented; app integration pending
 - [ ] 10.10 Field measurement validation
 - [ ] 10.11 Professional scope validation
 
@@ -123,11 +123,11 @@ Existing release-candidate implementation, not field validated:
 - [x] 11.5 Revision history
 - [x] 11.6 Initial PDF/CSV reports
 - [x] 11.7 Initial app integration
-- [ ] 11.8 Separate removal/replacement prices
-- [ ] 11.9 Material-specific tax and applicable financial rules
+- [~] 11.8 Separate removal/replacement activities and user-supplied rate components in research estimator; app integration pending
+- [~] 11.9 Experimental material tax and selectable markup basis in standalone worksheet; rules and app integration pending
 - [ ] 11.10 Invoice vs estimate distinction
 - [ ] 11.11 Inspectable assembly UI
-- [ ] 11.12 Standardized construction vocabulary
+- [~] 11.12 16 original roofing activity definitions; review and app integration pending
 - [ ] 11.13 Integrate approved pricing catalogue only
 - [ ] 11.14 Expose evidence, assumptions and uncertainty
 - [~] 11.15 Existing copied line prices; verify complete snapshot behavior
@@ -135,7 +135,7 @@ Existing release-candidate implementation, not field validated:
 - [ ] 11.17 Reproduce benchmark financial calculations
 
 ## 12. Real-world testing and deployment
-- [ ] 12.1 Reconstruct anonymized roofing estimate
+- [~] 12.1 Fictional 11-line estimate generated; actual anonymized reconstruction pending
 - [ ] 12.2 Reconstruct anonymized water damage job
 - [ ] 12.3 Side-by-side workflow test
 - [ ] 12.4 Review report clarity/completeness
@@ -156,3 +156,6 @@ Parallel tracks: A pricing research; B property/geometry; C construction/damage 
 
 ## WP04 progress (2026-12-03)
 Added [labor allocation and calibration](README_WP04.md), seven new tests, 2026 payroll-rule source table, two empty private-data collection schemas and synthetic experiment outputs. No empirical fitted rate or yield. Next: collect actual cost-pool and activity hours, or authorized subcontractor cost; continue practical invoice/report development independently. Work is on main; no deployment.
+
+## WP05 progress (2026-12-04)
+[Expanded catalogue and standalone estimator](README_WP05.md): 16 activities, simple gable geometry, explicit scope and rate validation, component-level cost arithmetic, 10 new passing local tests. Fictional sample total $11,591.40 under stated demonstration policy. No local price calibration, verified tax policy or production integration. Next: roofing square unit, component price snapshots, revision/report compatibility and configurable financial calculation policies; collect real scope-matched evidence and professional review in parallel.
